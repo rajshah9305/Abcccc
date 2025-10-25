@@ -1,0 +1,92 @@
+---
+strategic_planning_task:
+  description: 'Analyze the given goal: {user_goal} and break it down into a comprehensive
+    strategic plan with clear phases, subtasks, resource requirements, and execution
+    timeline. Identify potential dependencies, risks, and success metrics. Create
+    a structured plan that other specialized agents can follow to accomplish the objective
+    efficiently.'
+  expected_output: 'A detailed strategic execution plan in markdown format containing:
+    1) Goal analysis and scope definition, 2) Phase breakdown with clear milestones,
+    3) Specific subtasks with priorities and dependencies, 4) Resource and tool requirements
+    for each phase, 5) Risk assessment and mitigation strategies, 6) Success metrics
+    and evaluation criteria.'
+  agent: strategic_planning_agent
+research_and_intelligence_gathering:
+  description: Based on the strategic plan, conduct comprehensive research on {research_topic}
+    using live web search. Gather current market data, technical specifications, best
+    practices, case studies, and relevant examples. Focus on finding authoritative
+    sources and up-to-date information that will inform the execution strategy and
+    support decision-making throughout the project.
+  expected_output: 'A comprehensive research report in markdown format containing:
+    1) Executive summary of key findings, 2) Detailed research results with source
+    citations, 3) Market analysis and trends, 4) Technical requirements and specifications,
+    5) Best practices and industry standards, 6) Relevant case studies and examples,
+    7) Recommendations based on research findings.'
+  agent: research_intelligence_agent
+  context:
+  - strategic_planning_task
+code_development_and_implementation:
+  description: Using the strategic plan and research findings, develop the technical
+    components required for {technical_objective}. Write clean, efficient, and well-documented
+    code that implements the specified functionality. Include proper error handling,
+    testing considerations, and follow industry best practices. Create modular, maintainable
+    solutions that can be easily integrated and scaled.
+  expected_output: 'Complete technical implementation including: 1) Clean, commented
+    source code files, 2) Technical documentation explaining the architecture and
+    design decisions, 3) Installation and setup instructions, 4) Usage examples and
+    API documentation, 5) Testing recommendations and sample test cases, 6) Deployment
+    considerations and requirements.'
+  agent: code_development_agent
+  context:
+  - strategic_planning_task
+  - research_and_intelligence_gathering
+system_integration_and_execution:
+  description: Coordinate the integration of all components developed in previous
+    phases. Execute the planned workflow, manage data flow between systems, and ensure
+    all parts work together seamlessly. Handle any API integrations, perform system
+    testing, and validate that the implementation meets the original requirements.
+    Troubleshoot and resolve any integration issues that arise.
+  expected_output: 'Complete system integration report including: 1) Integration status
+    and results, 2) System performance metrics and testing outcomes, 3) Data flow
+    validation and API connectivity status, 4) Issue resolution log and troubleshooting
+    steps, 5) Final system configuration and setup details, 6) Operational procedures
+    and maintenance guidelines.'
+  agent: execution_operations_agent
+  context:
+  - strategic_planning_task
+  - research_and_intelligence_gathering
+  - code_development_and_implementation
+final_analysis_and_strategic_insights:
+  description: Analyze all outputs from the planning, research, development, and execution
+    phases. Generate comprehensive insights about the project's success, identify
+    key learnings, and provide strategic recommendations for optimization, scaling,
+    or future enhancements. Evaluate performance against the original goals and success
+    metrics established in the planning phase.
+  expected_output: 'Executive analysis report containing: 1) Project success evaluation
+    against original goals, 2) Performance analysis and key metrics, 3) Lessons learned
+    and improvement opportunities, 4) Strategic recommendations for optimization and
+    scaling, 5) Risk assessment and mitigation strategies, 6) Future roadmap and enhancement
+    suggestions, 7) Executive summary for stakeholders.'
+  agent: data_analysis_insights_agent
+  context:
+  - strategic_planning_task
+  - research_and_intelligence_gathering
+  - code_development_and_implementation
+  - system_integration_and_execution
+advanced_ai_meta_analysis_and_optimization:
+  description: Using advanced AI reasoning capabilities, perform meta-analysis of
+    the entire workflow execution. Analyze agent performance patterns, identify optimization
+    opportunities, and provide intelligent recommendations for system improvement.
+    Use enhanced model capabilities to detect subtle patterns, predict potential issues,
+    and suggest adaptive strategies. Coordinate with research databases and academic
+    sources to validate approaches and discover cutting-edge methodologies relevant
+    to {research_topic}.
+  expected_output: 'A comprehensive AI-powered meta-analysis report containing: 1)
+    Workflow performance optimization recommendations, 2) Agent coordination efficiency
+    analysis, 3) Pattern recognition insights from execution data, 4) Predictive analysis
+    for potential improvements, 5) Academic research validation of methodologies,
+    6) Advanced reasoning insights for future strategy refinement, 7) System-wide
+    optimization proposals leveraging enhanced AI capabilities.'
+  agent: advanced_reasoning_ai_orchestrator
+  context:
+  - final_analysis_and_strategic_insights
